@@ -2,6 +2,15 @@
 
 <!-- towncrier release notes start -->
 
+## 26.11.30.0 (2026-11-30)
+
+### Features
+
+- Added FTP149 which checks for calls of `re.match` which is soft-deprecated since Python 3.15 in favor of `re.prefixmatch`.
+- Added FTP150 which checks for functions decorated with `contextlib.contextmanager` that use `Iterator` as return annotation instead of the recommended `Generator`.
+- Support for python 3.15
+
+
 ## 26.9.24.0 (2026-09-24)
 
 ### Removals
