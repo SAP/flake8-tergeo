@@ -91,7 +91,7 @@ test = [
     "diff-cover==12.0.0",
     "flake8-json==24.4.0",
     "dirty-equals==0.11",
-    "pytest-fixture-classes==1.0.4",
+    "pytest-fixture-classes==1.1.0",
 ]
 
 [tool.coverage.report]
