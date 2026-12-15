@@ -601,7 +601,7 @@ test = [
     { name = "pytest", specifier = "==9.2.0" },
     { name = "pytest-cov", specifier = "==7.1.0" },
     { name = "pytest-datadir", specifier = "==1.9.0" },
-    { name = "pytest-fixture-classes", specifier = "==1.1.0" },
+    { name = "pytest-fixture-classes", specifier = "==2.0.0" },
     { name = "pytest-mock", specifier = "==3.17.0" },
     { name = "pytest-randomly", specifier = "==5.1.0" },
     { name = "pytest-xdist", specifier = "==3.9.0" },
@@ -1179,14 +1179,14 @@ wheels = [
 
 [[package]]
 name = "pytest-fixture-classes"
-version = "1.1.0"
+version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions" },
+    { name = "pytest" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/48/fd/f372d5fc2a79a983001e2ac33fbfc168e50f03dff4ccd37b5e14a2379b1b/pytest_fixture_classes-1.1.0.tar.gz", hash = "sha256:bd211ebe14bb2c9672c58336c321ad6bad8d0d7eec0dc0e829441201df83728b", size = 63667, upload-time = "2026-12-12T17:00:34.076Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/36/00/2337c2d1cd3efdc84828347cd1f647616a6c21fdf0ff673b435ef75dd121/pytest_fixture_classes-2.0.0.tar.gz", hash = "sha256:36d89e321c4b86e18b8c2c493c9e6c20cef7c961ea03d1863d0c33d34c1c7d1b", size = 8434, upload-time = "2026-12-12T17:24:31.177Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/25/49/aacee236354f5d7ea6a2ee3cec5d0d0667342ff722d7c27a58b770838247/pytest_fixture_classes-1.1.0-py3-none-any.whl", hash = "sha256:c2abeb884907cdfd14813bb946e5b20c3bafa318890bdeeefb62745dc60fd615", size = 8798, upload-time = "2026-12-12T17:00:33.081Z" },
+    { url = "https://files.pythonhosted.org/packages/cc/8b/c1f8222207a69a7a386f05e7f06ec2eda3c0413945248c6a32866ecbeb9e/pytest_fixture_classes-2.0.0-py3-none-any.whl", hash = "sha256:94b5f8b17ee9180b0fb974613b79730a3a3385a2e750e2cb39a224c6d01f8493", size = 9412, upload-time = "2026-12-12T17:24:30.506Z" },
 ]
 
 [[package]]
