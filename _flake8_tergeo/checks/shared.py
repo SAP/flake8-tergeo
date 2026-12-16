@@ -16,8 +16,8 @@ from _flake8_tergeo.ast_util import (
 from _flake8_tergeo.interfaces import Issue
 from _flake8_tergeo.type_definitions import AnyFunctionDef, IssueGenerator
 
-BOTTOM_TYPES = ["Never", "NoReturn"]
-SOFT_KEYWORDS = ["match", "case", "type"]
+BOTTOM_TYPES = frozenset(("Never", "NoReturn"))
+SOFT_KEYWORDS = frozenset(("match", "case", "type"))
 
 
 def check_annotation_order(

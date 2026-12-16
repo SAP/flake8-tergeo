@@ -12,7 +12,7 @@ from _flake8_tergeo.interfaces import Issue
 from _flake8_tergeo.registry import register
 from _flake8_tergeo.type_definitions import IssueGenerator
 
-BAD_NAMES = ["pi", "e", "tau", "inf", "nan"]
+BAD_NAMES = frozenset(("pi", "e", "tau", "inf", "nan"))
 
 
 @dataclass(slots=True)

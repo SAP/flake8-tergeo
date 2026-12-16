@@ -28,7 +28,7 @@ from _flake8_tergeo.registry import register
 from _flake8_tergeo.type_definitions import IssueGenerator
 
 NameOrAttribute: TypeAlias = ast.Name | ast.Attribute
-OS_ALIASES = ["EnvironmentError", "IOError", "WindowsError"]
+OS_ALIASES = frozenset(("EnvironmentError", "IOError", "WindowsError"))
 
 try:
     _metadata_version("pytest-mock")
@@ -37,9 +37,11 @@ except PackageNotFoundError:  # pragma: no cover
     _PYTEST_MOCK_INSTALLED = False
 
 _MOCK_ATTRS: frozenset[str] = frozenset(getattr(unittest.mock, "__all__", []))
-MOCK_DECORATOR_ARG_ALLOWED: frozenset[str] = frozenset({"ANY", "Mock", "MagicMock"})
-BUILTINS = ["Tuple", "List", "Dict", "Set", "FrozenSet", "Type"]
-OS_DEPENDENT_PATH = ["PurePosixPath", "PureWindowsPath", "PosixPath", "WindowsPath"]
+MOCK_DECORATOR_ARG_ALLOWED = frozenset(("ANY", "Mock", "MagicMock"))
+BUILTINS = frozenset(("Tuple", "List", "Dict", "Set", "FrozenSet", "Type"))
+OS_DEPENDENT_PATH = frozenset(
+    ("PurePosixPath", "PureWindowsPath", "PosixPath", "WindowsPath")
+)
 
 
 @register(ast.Name)

@@ -10,13 +10,9 @@ from _flake8_tergeo.interfaces import Issue
 from _flake8_tergeo.registry import register
 from _flake8_tergeo.type_definitions import AnyFunctionDef, IssueGenerator
 
-CACHE_DECORATOR_FACTORIES = [
-    ("functools", "lru_cache"),
-]
-CACHE_DECORATORS = [
-    ("functools", "cache"),
-] + CACHE_DECORATOR_FACTORIES
-ENUM_CLASSES = ("Enum", "IntEnum", "StrEnum")
+CACHE_DECORATOR_FACTORIES = (("functools", "lru_cache"),)
+CACHE_DECORATORS = (("functools", "cache"),) + CACHE_DECORATOR_FACTORIES
+ENUM_CLASSES = frozenset(("Enum", "IntEnum", "StrEnum"))
 
 
 @register(ast.ClassDef)

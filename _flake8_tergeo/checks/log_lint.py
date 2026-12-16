@@ -9,40 +9,44 @@ from _flake8_tergeo.interfaces import Issue
 from _flake8_tergeo.registry import register
 from _flake8_tergeo.type_definitions import IssueGenerator
 
-LOGGING_FUNCTIONS = {
-    "log",
-    "debug",
-    "critical",
-    "error",
-    "exception",
-    "info",
-    "warn",
-    "warning",
-}
-RESERVED_ATTRS = {
-    "args",
-    "asctime",
-    "created",
-    "exc_info",
-    "exc_text",
-    "filename",
-    "funcName",
-    "levelname",
-    "levelno",
-    "lineno",
-    "module",
-    "msecs",
-    "message",
-    "msg",
-    "name",
-    "pathname",
-    "process",
-    "processName",
-    "relativeCreated",
-    "stack_info",
-    "thread",
-    "threadName",
-}
+LOGGING_FUNCTIONS = frozenset(
+    {
+        "log",
+        "debug",
+        "critical",
+        "error",
+        "exception",
+        "info",
+        "warn",
+        "warning",
+    }
+)
+RESERVED_ATTRS = frozenset(
+    {
+        "args",
+        "asctime",
+        "created",
+        "exc_info",
+        "exc_text",
+        "filename",
+        "funcName",
+        "levelname",
+        "levelno",
+        "lineno",
+        "module",
+        "msecs",
+        "message",
+        "msg",
+        "name",
+        "pathname",
+        "process",
+        "processName",
+        "relativeCreated",
+        "stack_info",
+        "thread",
+        "threadName",
+    }
+)
 
 
 @register(ast.Call)

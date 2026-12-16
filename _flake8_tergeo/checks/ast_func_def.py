@@ -14,19 +14,21 @@ from _flake8_tergeo.interfaces import Issue
 from _flake8_tergeo.registry import register_add_options, register_function_def
 from _flake8_tergeo.type_definitions import AnyFunctionDef, IssueGenerator
 
-PY2_REMOVED_METHODS = [
-    "__oct__",
-    "__unicode__",
-    "__hex__",
-    "__coerce__",
-    "__nonzero__",
-    "__cmp__",
-    "__getinitargs__",
-    "__delslice__",
-    "__setslice__",
-    "__getslice__",
-]
-DESCRIPTORS = ["staticmethod", "property", "classmethod"]
+PY2_REMOVED_METHODS = frozenset(
+    (
+        "__oct__",
+        "__unicode__",
+        "__hex__",
+        "__coerce__",
+        "__nonzero__",
+        "__cmp__",
+        "__getinitargs__",
+        "__delslice__",
+        "__setslice__",
+        "__getslice__",
+    )
+)
+DESCRIPTORS = frozenset(("staticmethod", "property", "classmethod"))
 _BOOL_STRING_PATTERN = re.compile("^_*(is|have|has|can)_.*$", re.IGNORECASE)
 _GET_STRING_PATTERN = re.compile("^_*get_.*$", re.IGNORECASE)
 
