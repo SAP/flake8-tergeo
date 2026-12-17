@@ -707,6 +707,32 @@ Checks for calls of `.extend()`. For lists, prefer `items += values` over
 The check does not infer the receiver type and also reports methods on other types,
 such as `bytearray`, `array.array`, `collections.deque`, or custom classes.
 
+## FTP152
+Finds calls of `itertools.chain` and `itertools.chain.from_iterable`.
+Prefer unpacking comprehensions ([PEP 798](https://peps.python.org/pep-0798/)).
+The check is only active for Python 3.15 and onwards.
+
+For example, `itertools.chain.from_iterable(transform(item) for item in items)`
+can be rewritten as `(*transform(item) for item in items)`.
+When collecting the result into a list or set, use `[*transform(item) for item in items]`
+or `{*transform(item) for item in items}` directly.
+For an existing iterable of iterables, use `(*part for part in parts)`.
+
+## FTP153
+Finds a final flattening loop in a list comprehension, set comprehension, or generator
+expression which can be replaced with unpacking ([PEP 798](https://peps.python.org/pep-0798/)).
+The check is only active for Python 3.15 and onwards.
+
+For example, `[x for group in groups for x in group]` can be rewritten as
+`[*group for group in groups]`. For sets and generators, use
+`{*group for group in groups}` and `(*group for group in groups)` respectively.
+The diagnostic suggests a replacement that preserves earlier loops and filters.
+
+The comprehension must have at least two loops. The final loop must be synchronous,
+have no filters, and bind a single name that is also the entire emitted expression.
+Transformed elements, destructured targets, dictionary comprehensions, and final
+`async for` loops are ignored.
+
 ## FTP200
 Find calls of `flask.abort` and `werkzeug.exceptions.abort`.
 Instead of calling this helper function raise the appropriate exception directly

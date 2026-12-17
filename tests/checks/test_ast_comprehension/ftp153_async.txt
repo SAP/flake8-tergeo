@@ -1,0 +1,8 @@
+async def flatten(groups):
+    # Valid: an async final loop cannot be replaced with synchronous unpacking.
+    {open}x for group in groups async for x in group{close}
+    {open}x async for group in groups async for x in group{close}
+
+    # Violations: asynchronous earlier loops are retained in the replacement.
+    {open}x async for group in groups for x in group{close}
+    {open}x async for group in groups if group for x in group{close}
