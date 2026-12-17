@@ -11,10 +11,10 @@ from _flake8_tergeo.interfaces import Issue
 from _flake8_tergeo.registry import register
 from _flake8_tergeo.type_definitions import IssueGenerator
 
-EASTEREGG_IMPORTS = ["this", "antigravity", "__hello__", "__phello__"]
-DEBUGGER_MODULES = ["pdb", "ipdb", "pudb", "debug", "pdbpp", "wdb"]
-OSERROR_ALIASES = ["socket.error", "select.error"]
-OBSOLETE_FUTURES = [
+EASTEREGG_IMPORTS = frozenset(("this", "antigravity", "__hello__", "__phello__"))
+DEBUGGER_MODULES = frozenset(("pdb", "ipdb", "pudb", "debug", "pdbpp", "wdb"))
+OSERROR_ALIASES = frozenset(("socket.error", "select.error"))
+OBSOLETE_FUTURES = (
     ((3, 0), "__future__.nested_scopes"),
     ((3, 0), "__future__.generators"),
     ((3, 0), "__future__.division"),
@@ -24,9 +24,9 @@ OBSOLETE_FUTURES = [
     ((3, 0), "__future__.unicode_literals"),
     ((3, 0), "__future__.generator_stop"),
     ((3, 14), "__future__.annotations"),
-]
-EASTEREGG_FUTURES = ["__future__.braces", "__future__.barry_as_FLUFL"]
-COMPRESSION_MODULES = ["bz2", "gzip", "lzma", "zlib"]
+)
+EASTEREGG_FUTURES = frozenset(("__future__.braces", "__future__.barry_as_FLUFL"))
+COMPRESSION_MODULES = frozenset(("bz2", "gzip", "lzma", "zlib"))
 
 AnyImport: TypeAlias = ast.Import | ast.ImportFrom
 

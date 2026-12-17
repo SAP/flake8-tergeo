@@ -20,6 +20,7 @@ per-file-ignores =
     tests/*:FTU019,FTP301,FTP302,FTP303,FTP148
     _flake8_tergeo/*:FTB028
     scripts/*:FTP040,FTP050
+    _flake8_tergeo/registry.py:FTB916
 
 # flake8-pytest-styles config
 ftp-pytest-parametrize-names-type = csv
