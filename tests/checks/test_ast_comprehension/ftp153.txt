@@ -1,0 +1,34 @@
+# Valid: a final loop must emit its simple target directly, without filters.
+{open}x for x in group{close}
+{open}x for group in groups for y in group{close}
+{open}str(x) for group in groups for x in group{close}
+{open}(x,) for group in groups for x in group{close}
+{open}(x, y) for group in groups for x, y in group{close}
+{open}x for group in groups for x, y in group{close}
+{open}obj.x for group in groups for obj.x in group{close}
+{open}obj[0] for group in groups for obj[0] in group{close}
+{open}x for group in groups for x in group if x{close}
+{open}x for group in groups for x in group if True{close}
+{open}x for group in groups for x in group if x if group{close}
+{open}x for group in groups for x in group for y in others{close}
+{open}x for group in groups for x in group if x for y in others{close}
+
+# Valid: dictionary comprehensions are outside the scope of this check.
+{{x: x for group in groups for x in group}}
+
+# Violations: remove the final flattening loop and unpack its iterable.
+{open}x for group in groups for x in group{close}
+{open}x for group in groups if group for x in group{close}
+{open}x for group in groups if group if keep(group) for x in group{close}
+{open}x for batch in batches for group in batch for x in group{close}
+{open}x for batch in batches if batch for group in batch if group for x in group{close}
+{open}x for group in groups for x in transform(group){close}
+{open}x for name, group in pairs for x in group{close}
+{open}x for group in groups for x in (group if group else fallback){close}
+
+# An earlier loop can have filters if the final flattening loop has none.
+{open}y for group in groups for x in group if x for y in x{close}
+
+
+def flatten(groups):
+    return {open}x for group in groups for x in group{close}

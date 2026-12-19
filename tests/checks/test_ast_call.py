@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from functools import partial
 
 import pytest
@@ -13,6 +14,7 @@ from tests.conftest import Flake8RunnerFixture
 FTP151 = partial(
     Issue, issue_number="FTP151", message="Use += instead of .extend() for lists."
 )
+_FTP152 = partial(Issue, issue_number="FTP152")
 FTP081 = partial(
     Issue, issue_number="FTP081", message="Missing onerror keyword in os.walk call."
 )
@@ -296,6 +298,12 @@ def FTP073(  # pylint:disable=invalid-name
     *, line: int, column: int, message: str
 ) -> Issue:
     return _FTP073(line=line, column=column, message=message)
+
+
+def FTP152(  # pylint:disable=invalid-name
+    *, line: int, column: int, message: str
+) -> Issue:
+    return _FTP152(line=line, column=column, message=message)
 
 
 def FTP045(  # pylint:disable=invalid-name
@@ -1250,3 +1258,83 @@ def test_ftp151(runner: Flake8RunnerFixture) -> None:
         FTP151(line=19, column=1),
         FTP151(line=24, column=5),
     ]
+
+
+class TestFTP152:
+    @pytest.mark.parametrize(
+        "imp,find_by_imp,template",
+        [
+            ("import itertools", True, "itertools.{func}"),
+            ("from itertools import chain", True, "{func}"),
+            ("import other_module", False, "other_module.{func}"),
+            ("from other_module import chain", False, "{func}"),
+            ("from other_module import itertools", False, "itertools.{func}"),
+            ("", False, "{func}"),
+        ],
+    )
+    @pytest.mark.parametrize("func", ["chain", "chain.from_iterable"])
+    @pytest.mark.parametrize(
+        "python_version,find_by_version",
+        [("3.14.0", False), ("3.15.0", True)],
+    )
+    def test_ftp152(
+        self,
+        runner: Flake8RunnerFixture,
+        imp: str,
+        find_by_imp: bool,
+        template: str,
+        func: str,
+        python_version: str,
+        find_by_version: bool,
+    ) -> None:
+        results = runner(
+            filename="ftp152.txt",
+            issue_number="FTP152",
+            args=("--ftp-python-version", python_version),
+            imp=imp,
+            func=template.format(func=func),
+        )
+        assert results == (
+            [
+                FTP152(
+                    line=line,
+                    column=column,
+                    message=f"Use unpacking in comprehensions instead of itertools.{func}.",
+                )
+                for line, column in (
+                    (7, 1),
+                    (8, 1),
+                    (9, 1),
+                    (10, 1),
+                    (11, 1),
+                    (12, 1),
+                    (13, 1),
+                    (14, 1),
+                    (15, 1),
+                    (16, 1),
+                    (17, 1),
+                    (18, 1),
+                    (19, 1),
+                    (20, 1),
+                    (21, 1),
+                    (22, 1),
+                    (23, 1),
+                    (26, 6),
+                    (27, 5),
+                    (28, 7),
+                    (32, 12),
+                )
+            ]
+            if find_by_version and find_by_imp
+            else []
+        )
+
+    @pytest.mark.skipif(
+        sys.version_info < (3, 15), reason="Requires Python 3.15 syntax"
+    )
+    def test_ftp152_unpacking(self, runner: Flake8RunnerFixture) -> None:
+        assert not runner(
+            filename="ftp152_unpacking.txt",
+            issue_number="FTP152",
+            args=("--ftp-python-version", "3.15.0"),
+        )

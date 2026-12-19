@@ -1,0 +1,32 @@
+{imp}
+
+# Valid: references to the functions are not calls.
+factory = {func}
+
+# Violations: all calls are reported, regardless of their arguments.
+{func}()
+{func}(parts)
+{func}(first, second)
+{func}(first, *parts)
+{func}(*parts, last)
+{func}(*parts, *more_parts)
+{func}(*parts, extra=True)
+{func}(*parts, **kwargs)
+{func}(iterable=parts)
+{func}(parts, extra=True)
+{func}(parts, **kwargs)
+{func}(*(parts,))
+{func}(part for part in parts)
+{func}([part for part in parts])
+{func}({{tuple(part) for part in parts}})
+{func}([get_parts(group) for group in groups if group])
+{func}(get_parts())
+
+# Violations are also found within container constructors and functions.
+list({func}(parts))
+set({func}(*parts))
+tuple({func}(parts))
+
+
+def flatten(parts):
+    return {func}(parts)
