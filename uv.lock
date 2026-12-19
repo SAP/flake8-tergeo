@@ -586,7 +586,7 @@ dev = [
     { name = "toml-sort", specifier = "==0.26.0" },
     { name = "towncrier", specifier = "==26.9.0" },
     { name = "types-flake8", specifier = "==7.5.0.20261122" },
-    { name = "types-flake8-bugbear", specifier = "==26.12.10.20261211" },
+    { name = "types-flake8-bugbear", specifier = "==26.12.14.20261215" },
     { name = "types-flake8-builtins", specifier = "==3.2.0.20261103" },
     { name = "types-flake8-simplify", specifier = "==0.30.0.20260408" },
     { name = "types-flake8-typing-imports", specifier = "==1.19.0.20261107" },
@@ -1427,11 +1427,11 @@ wheels = [
 
 [[package]]
 name = "types-flake8-bugbear"
-version = "26.12.10.20261211"
+version = "26.12.14.20261215"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/cd/d0/05b02399bb597cf9e4fb3b61a96ef88aa27da39c8987b018ee176735391e/types_flake8_bugbear-26.12.10.20261211.tar.gz", hash = "sha256:706fdff3df8741f89d6bd458c5edafec838c5ec9f4c7a0de5798e67395f09b64", size = 12334, upload-time = "2026-12-11T17:16:40.571Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/38/4d/2ea07e03eae41d2fe1e53db956df484a8fd74ded1d53be8856c13b7ca6a7/types_flake8_bugbear-26.12.14.20261215.tar.gz", hash = "sha256:b6a4002ad045dea55c1cdbfc0a19b2b182c308106f43e9dc3b071f49326556d2", size = 12369, upload-time = "2026-12-15T20:56:47.989Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/e2/10f3aacb5e27787863b32f8e2e820112229b2d7dc19ffd2649e4065650bf/types_flake8_bugbear-26.12.10.20261211-py3-none-any.whl", hash = "sha256:5821302da758a3b2dadb7069d75115f8e0eae1d4185c47962b6759153863ab0a", size = 10181, upload-time = "2026-12-11T17:16:39.777Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/85/3f2251481206eb86ca4bbcba3ba479a2a38db79924cd83f25aa581fa49b7/types_flake8_bugbear-26.12.14.20261215-py3-none-any.whl", hash = "sha256:b11acbae90060926b3cb2cb0998a7fceec78dce9dc1126109d64e9825e6c5898", size = 10201, upload-time = "2026-12-15T20:56:47.252Z" },
 ]
 
 [[package]]
