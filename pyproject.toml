@@ -68,7 +68,7 @@ dev = [
     "mypy==2.5.0",
     "flake8==7.5.0",
     "types-flake8==7.5.0.20261122",
-    "types-flake8-simplify==0.30.0.20260408",
+    "types-flake8-simplify==0.31.0.20261217",
     "types-flake8-builtins==3.2.0.20261103",
     "types-flake8-bugbear==26.12.14.20261215",
     "types-flake8-typing-imports==1.19.0.20261107",
