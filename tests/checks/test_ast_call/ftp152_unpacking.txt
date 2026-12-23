@@ -1,0 +1,9 @@
+import itertools
+
+# Valid: Python 3.15 unpacking comprehensions already flatten the input.
+(*part for part in parts)
+[*part for part in parts]
+{*part for part in parts}
+(*get_parts(group) for group in groups if group)
+[*get_parts(group) for group in groups if group]
+{*get_parts(group) for group in groups if group}

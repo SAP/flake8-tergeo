@@ -115,6 +115,7 @@ def check_call(node: ast.Call) -> IssueGenerator:
     yield from _check_os_chmod_mode(node)
     yield from _check_re_match(node)
     yield from _check_list_extend(node)
+    yield from _check_itertools_chain(node)
 
 
 def _check_os_walk(node: ast.Call) -> IssueGenerator:
@@ -985,3 +986,18 @@ def _check_list_extend(node: ast.Call) -> IssueGenerator:
         issue_number="151",
         message="Use += instead of .extend() for lists.",
     )
+
+
+def _check_itertools_chain(node: ast.Call) -> IssueGenerator:
+    if get_python_version() < (3, 15):
+        return
+
+    for func in ("chain", "chain.from_iterable"):
+        if not is_expected_node(node.func, "itertools", func):
+            continue
+        yield Issue(
+            line=node.lineno,
+            column=node.col_offset,
+            issue_number="152",
+            message=f"Use unpacking in comprehensions instead of itertools.{func}.",
+        )

@@ -1,0 +1,13 @@
+# Valid: these comprehensions already unpack their iterables.
+[*group for group in groups]
+{*group for group in groups}
+(*group for group in groups)
+[*group for group in groups if group]
+{*group for batch in batches for group in batch}
+(*transform(group) for group in groups)
+
+
+async def flatten(groups):
+    [*group async for group in groups]
+    {*group async for group in groups}
+    (*group async for group in groups)
