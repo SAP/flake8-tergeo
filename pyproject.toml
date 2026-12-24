@@ -70,7 +70,7 @@ dev = [
     "types-flake8==7.5.0.20261122",
     "types-flake8-simplify==0.31.0.20261217",
     "types-flake8-builtins==3.2.0.20261103",
-    "types-flake8-bugbear==26.12.17.20261220",
+    "types-flake8-bugbear==26.12.18.20261221",
     "types-flake8-typing-imports==1.19.0.20261107",
     "pylint-per-file-ignores==4.0.0",
     "yesqa==1.5.0",
